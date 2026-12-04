@@ -1,0 +1,62 @@
+{
+  "_about": "Weekly scam warnings for Kampong Wire, written to be read aloud to seniors. Pick one per week (for example, ISO week number modulo the list length). The Translator voices text_en in her language. Every warning is based on an official Singapore Police Force or Ministry of Home Affairs source, linked in source_url. Never add a warning without an official source.",
+  "helpline": "1799",
+  "alerts": [
+    {
+      "id": "gov-officials",
+      "title": "Fake government officers",
+      "text_en": "This week's warning. Someone may call and say they are from the police, the bank regulator or the Ministry of Law, and say you are in trouble. Real officers will never ask you to transfer money or hand over cash or gold. Hang up, and call your family or the ScamShield helpline, 1799.",
+      "source_url": "https://www.police.gov.sg/media-hub/news/2025/09/20250901_police_advisory_on_government_officials_impersonation_scams",
+      "source_date": "2025-09-01"
+    },
+    {
+      "id": "fake-friend",
+      "title": "Fake friend calls",
+      "text_en": "This week's warning. Someone may call and say, guess who I am, pretending to be a friend or relative who needs to borrow money. Before you give any money, hang up and call that person on the number you already know.",
+      "source_url": "https://www.police.gov.sg/media-hub/news/2026/04/20260424_police_advisory_resurgence_of_fake_friend_call_scams",
+      "source_date": "2026-04-24"
+    },
+    {
+      "id": "senior-activity-ads",
+      "title": "Fake ads for senior activities",
+      "text_en": "This week's warning. Scammers post ads on Facebook and TikTok for activities for seniors, like exercise classes or recycling. They then ask you to install an app. Never install an app from a stranger's link. Ask your family first.",
+      "source_url": "https://www.police.gov.sg/media-hub/news/2026/10/20261020_police_advisory_on_malware_from_social_media_advertisements",
+      "source_date": "2026-10-20"
+    },
+    {
+      "id": "call-transfer",
+      "title": "Calls passed to the police",
+      "text_en": "This week's warning. A caller may say they will transfer your call to the police or a government officer. Real officers do not work this way. Hang up. If you are worried, call the ScamShield helpline, 1799.",
+      "source_url": "https://www.police.gov.sg/media-hub/news/2026/06/20260618_police_advisory_on_malware_enabled_scams_on_android_devices_targeting_senior_citizens",
+      "source_date": "2026-06-18"
+    },
+    {
+      "id": "doorstep-collection",
+      "title": "Strangers collecting money",
+      "text_en": "This week's warning. A stranger may come to your door saying they are collecting money or valuables for an investigation. No real officer will ever do this. Do not open the door to give anything. Call your family or the police.",
+      "source_url": "https://www.police.gov.sg/media-hub/news/2025/09/20250901_police_advisory_on_government_officials_impersonation_scams",
+      "source_date": "2025-09-01"
+    },
+    {
+      "id": "telco-staff",
+      "title": "Fake phone company staff",
+      "text_en": "This week's warning. Someone may call pretending to be from your phone company, then pass you to a fake officer. Hang up. Never give your bank details or move your money because a caller tells you to.",
+      "source_url": "https://www.police.gov.sg/media-hub/news/2026/10/20261029_police_advisory_on_scams_involving_the_impersonation_of_simba_staff",
+      "source_date": "2026-10-29"
+    },
+    {
+      "id": "investment",
+      "title": "Investment scams",
+      "text_en": "This week's warning. Be careful of anyone who promises you big, quick profits from an investment, especially someone you met online. If it sounds too good to be true, it is a scam. Talk to your family before you put money in.",
+      "source_url": "https://www.mha.gov.sg/media-room/newsroom/trends-in-scam-cases-involving-seniors-and-measures-to-improve-asset-recovery/",
+      "source_date": "2026-05-07"
+    },
+    {
+      "id": "sms-links",
+      "title": "Links in text messages",
+      "text_en": "This week's warning. Scammers send text messages with links, about vouchers, parcels or delivery fees. Do not tap on links from messages you were not expecting. Ask your family to check for you.",
+      "source_url": "https://www.police.gov.sg/media-hub/news/2025/07/20250704_police_advisory_on_phishing_scams_when_claiming_sg60_voucher",
+      "source_date": "2025-07-04"
+    }
+  ]
+}

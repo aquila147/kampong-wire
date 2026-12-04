@@ -100,9 +100,23 @@ function App() {
     setConsentGranted(true);
   }, []);
 
-  // Tap: record a check-in (queue it if offline), then replay the programme.
+  // Tap: start the replay first, then record the check-in (queued if offline).
+  // iPhone Safari blocks audio that starts after waiting on the network, so the
+  // replay must begin inside the tap itself (requirement 2.5).
   const handleTap = useCallback(async () => {
     if (!config) return;
+
+    let replay: Promise<void> | null = null;
+    if (programme) {
+      setFeedbackState('playing');
+      replay = playProgramme(programme.audioUrl)
+        .catch((err) => {
+          console.error('Replay failed:', err);
+        })
+        .finally(() => {
+          setFeedbackState('idle');
+        });
+    }
 
     const checkIn: CheckIn = {
       timestamp: getCurrentUtcTimestamp(),
@@ -120,17 +134,7 @@ function App() {
       enqueue({ type: 'checkin', data: checkIn });
     }
 
-    // Replay the programme, returning to idle when it finishes (requirement 2.5).
-    if (programme) {
-      setFeedbackState('playing');
-      try {
-        await playProgramme(programme.audioUrl);
-      } catch (err) {
-        console.error('Replay failed:', err);
-      } finally {
-        setFeedbackState('idle');
-      }
-    }
+    if (replay) await replay;
   }, [backend, config, enqueue, programme]);
 
   const handleHoldStart = useCallback(() => {

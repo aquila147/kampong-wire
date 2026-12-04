@@ -1,0 +1,33 @@
+# Kampong Wire Hub - runtime and test dependencies.
+# Pinned loosely with lower bounds; keep the list small and readable.
+
+# Web framework and ASGI server
+fastapi
+uvicorn
+# Required by FastAPI to parse multipart/form uploads (talk-back audio)
+python-multipart
+
+# Telegram bot
+python-telegram-bot
+
+# Scheduling
+APScheduler
+
+# AWS (Polly neural TTS + Translate)
+boto3
+
+# Media (ffmpeg binary for M4A/OGG conversion and concat)
+imageio-ffmpeg
+
+# HTTP client (weather source)
+httpx
+
+# RSS parsing (news source)
+feedparser
+
+# Data models / validation
+pydantic
+
+# Tests
+pytest
+hypothesis
