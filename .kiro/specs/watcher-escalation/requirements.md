@@ -45,7 +45,7 @@ The watcher-escalation module provides two pure Python functions — `learn_wind
 1. WHEN the most recent heartbeat is more than 30 minutes before `now` AND `offline_notified` is False AND no active ladder is in progress, THE Evaluator SHALL return `radio_offline_to_family` and the caller SHALL set `offline_notified` to True.
 2. WHEN the most recent heartbeat is more than 30 minutes before `now` AND `offline_notified` is True, THE Evaluator SHALL return `nothing` for the offline condition, so that the family is not notified more than once per offline episode.
 3. WHEN a heartbeat is received, THE Evaluator SHALL treat `offline_notified` as reset to False for subsequent evaluations.
-4. WHEN the radio has been offline for more than 30 minutes AND `now` is before the end of the check-in window plus 30 minutes, THE Evaluator SHALL NOT return `start_ladder` or `escalate` based on the missing heartbeat alone.
+4. WHEN the radio has been offline for more than 30 minutes AND `now` is before the end of the check-in window, THE Evaluator SHALL NOT return `start_ladder` or `escalate` based on the missing heartbeat alone.
 5. WHEN the radio comes back online and no check-in has been missed within her window, THE Evaluator SHALL return `nothing`.
 
 ### Requirement 3: Start the escalation ladder on a missed check-in
@@ -57,7 +57,7 @@ The watcher-escalation module provides two pure Python functions — `learn_wind
 1. WHEN `now` is after the end of the check-in window AND no check-in has occurred for that SGT day AND the radio is online AND the Pause_Flag is false AND the ladder has not yet started AND `ladder_done_today` is False, THE Evaluator SHALL return `start_ladder`.
 2. WHEN `start_ladder` is returned, the implied alert text SHALL address the family at Ladder_State level 1.
 3. WHEN `resolve` has been returned for the current SGT day, THE Evaluator SHALL NOT return `start_ladder` again on the same SGT day, regardless of subsequent system state.
-4. WHEN `now` is more than 30 minutes after the end of the check-in window AND the radio is offline AND no check-in has occurred for that SGT day AND `ladder_done_today` is False AND the Pause_Flag is false AND the ladder has not yet started, THE Evaluator SHALL return `start_ladder`.
+4. WHEN `now` is after the end of the check-in window AND the radio is offline AND no check-in has occurred for that SGT day AND `ladder_done_today` is False AND the Pause_Flag is false AND the ladder has not yet started, THE Evaluator SHALL return `start_ladder`.
 
 ### Requirement 4: Escalate the ladder when no acknowledgement is received
 

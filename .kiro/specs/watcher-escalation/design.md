@@ -130,7 +130,7 @@ The `day` parameter is used as the reference SGT calendar date when grouping and
 | 4 | Ladder at level 2 AND no ack AND `now − ladder.entered_at ≥ 30 min` | `ESCALATE` (→ level 3) |
 | 5 | Ladder at level 3 AND no ack | `NOTHING` (exhausted) |
 | 6 | Radio offline AND NOT `state.offline_notified` AND ladder not active | `RADIO_OFFLINE` |
-| 7 | Radio offline AND `now > window.end + 30 min` AND NOT `state.today_checked_in` AND NOT `state.ladder_done_today` AND NOT `state.paused` AND ladder not started | `START_LADDER` |
+| 7 | Radio offline AND `now > window.end` AND NOT `state.today_checked_in` AND NOT `state.ladder_done_today` AND NOT `state.paused` AND ladder not started | `START_LADDER` |
 | 8 | `now > window.end` AND NOT `state.today_checked_in` AND radio online AND ladder not started AND NOT `state.ladder_done_today` | `START_LADDER` |
 | 9 | (default) | `NOTHING` |
 
@@ -146,7 +146,7 @@ The `day` parameter is used as the reference SGT calendar date when grouping and
 **Notes on specific rows:**
 
 - **Row 6** — The family receives at most one `RADIO_OFFLINE` notification per offline episode. When a heartbeat arrives, the caller sets `offline_notified = False`, re-enabling the notification for a future episode.
-- **Row 7** — This rule ensures the Never Forgotten guarantee applies even when the radio is offline. A missing heartbeat alone, *before* `window.end + 30 minutes`, never starts the ladder; the 30-minute grace window is the threshold.
+- **Row 7** — This rule ensures the Never Forgotten guarantee applies even when the radio is offline. The offline path fires at the same threshold as the online path (`window.end`), ensuring the Never Forgotten guarantee holds in both cases.
 - **Row 7 vs Row 6** — When the radio is offline and the grace period has elapsed, Row 7 fires rather than Row 6, because starting the ladder takes higher precedence than re-notifying offline status.
 
 ## Correctness Properties
@@ -171,9 +171,9 @@ These five properties correspond directly to the safety rules in `safety.md`. Ea
 
 **Informal statement**: A missing heartbeat alone, before `window.end + 30 minutes`, never causes `evaluate()` to return `START_LADDER` or `ESCALATE`.
 
-**Formal invariant**: For any `SystemState` where `last_heartbeat` is None or stale (older than 30 minutes), and `now ≤ window.end + 30 min`, `evaluate(state, now)` must not return `START_LADDER` or `ESCALATE`.
+**Formal invariant**: For any `SystemState` where `last_heartbeat` is None or stale (older than 30 minutes), and `now ≤ window.end`, `evaluate(state, now)` must not return `START_LADDER` or `ESCALATE`.
 
-**Test approach**: Generate arbitrary states, force `last_heartbeat` to be None or `now − 31 minutes`, and constrain `now` to be at or before `window.end + 30 minutes`. Assert the returned action is not `START_LADDER` and not `ESCALATE`.
+**Test approach**: Generate arbitrary states, force `last_heartbeat` to be None or `now − 31 minutes`, and constrain `now` to be at or before `window.end`. Assert the returned action is not `START_LADDER` and not `ESCALATE`.
 
 ### Property 3: Ladder Integrity
 
@@ -224,7 +224,7 @@ These five properties correspond directly to the safety rules in `safety.md`. Ea
 | `now` before window start | `NOTHING` — window has not ended yet |
 | Ladder active but `paused` becomes True | Rule 1 fires first; returns `NOTHING` |
 | `offline_notified` is True, radio still offline | Row 6 is skipped; subsequent calls return `NOTHING` for the offline condition until a heartbeat resets `offline_notified = False` |
-| Radio offline, `now > window.end + 30 min`, `ladder_done_today=False` | Row 7 fires; `START_LADDER` is returned to ensure Never Forgotten guarantee |
+| Radio offline, `now > window.end`, `ladder_done_today=False` | Row 7 fires; `START_LADDER` is returned to ensure Never Forgotten guarantee |
 | `ladder_done_today` is True | Rows 7 and 8 are both skipped; no new ladder is started for the remainder of that SGT day |
 | Multiple check-ins on the same SGT day in `checkins` | Only the earliest (first) check-in of each SGT day is used by `learn_window` |
 | `checkins` has 3–6 distinct SGT days | N ≥ 3, so median of up to 7 most-recent first daily check-ins is used as centre |

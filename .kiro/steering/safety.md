@@ -14,9 +14,9 @@ These rules are the product's promise. Each one has a property-based test in `te
 
 ## Rules
 
-1. **Missed is not offline.** If there is no heartbeat for 30 minutes, send "radio offline" to family only — once per offline episode. Never send a missed check-in alert because of a missing heartbeat alone, before the end of her window plus 30 minutes.
+1. **Missed is not offline.** If there is no heartbeat for 30 minutes, send "radio offline" to family only — once per offline episode. Never send a missed check-in alert because of a missing heartbeat alone, before the end of her window.
 2. **Missed check-in (radio online).** If the radio is online and there is no check-in by the end of her window, start the ladder.
-3. **Missed check-in (radio offline).** If the radio is offline and there is no check-in by 30 minutes after the end of her window, start the ladder. This ensures she is never forgotten even when the radio loses its connection.
+3. **Missed check-in (radio offline).** If the radio is offline and there is no check-in by the end of her window, start the ladder. This applies at the same threshold as the online path, ensuring she is never forgotten even when the radio loses its connection.
 4. **The ladder.** Family first. If no family member acknowledges within 30 minutes, the neighbour. If no one acknowledges within another 30 minutes, the care contact. Never skip a level. Never advance more than one level per evaluation.
 5. **Stop immediately** when anyone acknowledges or Ah Ma checks in. Tell everyone who was alerted that it is resolved. The ladder does not restart on the same day after it has been resolved.
 6. **Never forgotten.** No senior goes longer than the end of her window plus 70 minutes without either a check-in or an alert reaching the care contact. This applies whether the radio is online or offline.
