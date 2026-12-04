@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "sg-weather":   { "command": "python", "args": ["mcp/sg-weather/server.py"],   "disabled": false },
+    "scam-alerts":  { "command": "python", "args": ["mcp/scam-alerts/server.py"],  "disabled": false },
+    "trusted-news": { "command": "python", "args": ["mcp/trusted-news/server.py"], "disabled": false }
+  }
+}

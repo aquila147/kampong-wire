@@ -25,6 +25,9 @@ httpx
 # RSS parsing (news source)
 feedparser
 
+# MCP servers (official Python SDK, provides FastMCP)
+mcp
+
 # Data models / validation
 pydantic
 

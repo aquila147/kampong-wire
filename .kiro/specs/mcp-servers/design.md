@@ -90,14 +90,13 @@ No new persisted data. The scam server reads the existing `mcp/scam-alerts/alert
       "command": "python",
       "args": ["mcp/trusted-news/server.py"],
       "cwd": ".",
-      "env": { "NEWS_RSS_URL": "" },
       "disabled": false
     }
   }
 }
 ```
 
-`NEWS_RSS_URL` is left empty in the example (no secrets); the real value comes from the environment. Server paths are repo-relative and `cwd` is the repo root.
+The trusted-news entry sets no `env` key, so `NEWS_RSS_URL` is inherited from the environment (no secrets in the file). Leaving it out - rather than setting it to `\"\"` - matters: an empty string would override the real value and force the news fallback every time. Server paths are repo-relative and `cwd` is the repo root.
 
 ## Error handling
 
