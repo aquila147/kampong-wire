@@ -1,0 +1,584 @@
+{
+  "pbtResults": {
+    "9.2 Write property tests for scheduler service": {
+      "status": "passed",
+      "lastRunTimestamp": 1796386261366
+    },
+    "10.2 Write property tests for button state machine": {
+      "status": "passed",
+      "lastRunTimestamp": 1796386661566
+    }
+  },
+  "executionHistory": {
+    "1. Set up project structure and development environment": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384092596
+      },
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384118454
+      },
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384507671
+      }
+    ],
+    "2. Implement core type definitions": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384092842
+      },
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384512710
+      },
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384569133
+      }
+    ],
+    "3.1 Create `src/services/timeService.ts` with UTC/SGT conversion functions": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384093005
+      },
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384572496
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796385764324
+      }
+    ],
+    "4.1 Create `src/services/configService.ts` for loading runtime configuration": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384093203
+      },
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384576076
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796385769587
+      }
+    ],
+    "5.1 Create `src/services/audioService.ts` with playback and recording functions": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384093503
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796385777773
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796385888922
+      }
+    ],
+    "6.1 Create `src/services/backendService.ts` as HTTP client": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384093861
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796385780973
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796385895139
+      }
+    ],
+    "7. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384094425
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796385901475
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796385958017
+      }
+    ],
+    "8.1 Create `src/services/cacheService.ts` for programme caching": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384095181
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796385963579
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386087855
+      }
+    ],
+    "9.1 Create `src/services/schedulerService.ts` for automatic programme playback": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384095672
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796385969104
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386093688
+      }
+    ],
+    "9.2 Write property tests for scheduler service": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384096302
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386103958
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386282624
+      }
+    ],
+    "10.1 Create `src/hooks/useButtonState.ts` for button state machine": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384096514
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386289262
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386446338
+      }
+    ],
+    "10.2 Write property tests for button state machine": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384096764
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386471680
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386681817
+      }
+    ],
+    "10.3 Create `src/hooks/useScheduler.ts` for scheduled programme playback": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384097045
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386295167
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386452712
+      }
+    ],
+    "10.4 Create `src/hooks/useHeartbeat.ts` for periodic heartbeat transmission": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384097251
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386301239
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386459126
+      }
+    ],
+    "10.6 Create `src/hooks/useOfflineQueue.ts` for offline queue management": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384097604
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386306986
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386465126
+      }
+    ],
+    "11. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384097782
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386688225
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386866400
+      }
+    ],
+    "12.1 Create `src/components/ConsentScreen.tsx` for first-run consent": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384097947
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386875218
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796387028060
+      }
+    ],
+    "12.3 Create `src/components/VisualFeedback.tsx` for state indicators": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384098226
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386882282
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796387035701
+      }
+    ],
+    "12.5 Create `src/components/RadioButton.tsx` for main tap/hold button": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384098761
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386888403
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796387042962
+      }
+    ],
+    "12.7 Create `src/App.tsx` as root component": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384099211
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796387049714
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796387175758
+      }
+    ],
+    "12.9 Create `src/main.tsx` as React entry point": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384099606
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796387182292
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796387435232
+      }
+    ],
+    "13.1 Create `src/serviceWorker.ts` with cache-first and network-first strategies": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384100164
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796387188451
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796387441803
+      }
+    ],
+    "14.1 Create `public/manifest.json` for PWA installation": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384100549
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796387448687
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796387974163
+      }
+    ],
+    "14.2 Add PWA icons to `public/` directory": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384100987
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796387988269
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796388210154
+      }
+    ],
+    "15.1 Configure `vite.config.ts` with dev server proxy": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384101684
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796387455186
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796387981726
+      }
+    ],
+    "15.2 Create mock data files in `public/` directory": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384102142
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796387996333
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796388216332
+      }
+    ],
+    "16. Create consent audio files": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384102534
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796388002742
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796388223721
+      }
+    ],
+    "17. Final checkpoint - Ensure all tests pass and app runs": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384102882
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796388230234
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796388579575
+      }
+    ],
+    "18. Create documentation": [
+      {
+        "executionId": "8b0e02ff-3726-4a05-aa0f-fc29544745f5",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796384103648
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796388585767
+      },
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796388688033
+      }
+    ],
+    "3. Implement time zone service": [
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796385764454
+      }
+    ],
+    "4. Implement configuration service": [
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796385769681
+      }
+    ],
+    "5. Implement audio service": [
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796385889183
+      }
+    ],
+    "6. Implement backend service": [
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796385895298
+      }
+    ],
+    "8. Implement cache service and offline queue": [
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386088028
+      }
+    ],
+    "9. Implement scheduler service": [
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386282824
+      }
+    ],
+    "10. Implement custom hooks": [
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796386682029
+      }
+    ],
+    "12. Implement React components": [
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796387435490
+      }
+    ],
+    "13. Implement service worker for offline caching": [
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796387441977
+      }
+    ],
+    "14. Configure PWA manifest and assets": [
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796388210405
+      }
+    ],
+    "15. Set up development mock server": [
+      {
+        "executionId": "d2adc0b9-aa9e-4284-ab9c-6ee6231dd065",
+        "chatSessionId": "sess_56971a95-cf87-4e1b-86f6-fe630e5b8c03",
+        "timestamp": 1796388216561
+      }
+    ]
+  }
+}

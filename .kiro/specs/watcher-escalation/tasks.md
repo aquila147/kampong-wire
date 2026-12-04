@@ -6,7 +6,7 @@ Twelve tasks build the watcher-escalation module bottom-up: data types first, th
 
 ## Tasks
 
-- [ ] 1. Scaffold the core package and data types
+- [x] 1. Scaffold the core package and data types
   - Create `core/__init__.py` (empty).
   - Create `core/watcher_escalation.py` with the `Action` enum, `CheckInWindow`, `LadderState`, and `SystemState` dataclasses exactly as specified in the design.
   - `LadderState` must include the `resolved: bool` field (True once RESOLVE has been returned for the current episode; the ladder is considered **active** only when `level > 0 AND resolved is False`).
@@ -15,7 +15,7 @@ Twelve tasks build the watcher-escalation module bottom-up: data types first, th
   - **Acceptance**: `python -c "from core.watcher_escalation import Action, CheckInWindow, LadderState, SystemState"` exits without error.
   - _Requirements: 1.5, 2.1_
 
-- [ ] 2. Implement `learn_window`
+- [x] 2. Implement `learn_window`
   - Add `learn_window(checkins: List[datetime], family_default_time: time, day: date) -> CheckInWindow` to `core/watcher_escalation.py`.
   - Implement the algorithm exactly as follows:
     1. Convert each check-in UTC datetime to SGT (add 8 hours).
@@ -28,7 +28,7 @@ Twelve tasks build the watcher-escalation module bottom-up: data types first, th
   - The `day` parameter is used as the reference SGT calendar date when constructing the final window datetimes.
   - _Requirements: 1.1, 1.2, 1.4, 1.5_
 
-- [ ] 3. Write property test: Window Bounds (Property 4)
+- [x] 3. Write property test: Window Bounds (Property 4)
   - In `tests/test_watcher_escalation.py`, add `test_window_bounds_always_in_range`.
   - Use `@given` with arbitrary lists of UTC-aware timestamps, arbitrary `time` values across 00:00–23:59, and arbitrary `date` values; pass the generated `date` as the `day` argument to `learn_window`.
   - Assert the returned window's start (converted to SGT) is ≥ 05:00 and end (converted to SGT) is ≤ 12:00.
@@ -36,14 +36,14 @@ Twelve tasks build the watcher-escalation module bottom-up: data types first, th
   - **Validates: Requirements 1.4**
   - _Requirements: 1.4_
 
-- [ ] 4. Implement `evaluate` — pause and resolve rules (priority 1 and 2)
+- [x] 4. Implement `evaluate` — pause and resolve rules (priority 1 and 2)
   - Add `evaluate(state: SystemState, now: datetime) -> Action` skeleton to `core/watcher_escalation.py`.
   - Implement priority-1 rule: if `state.paused`, return `NOTHING`.
   - Implement priority-2 rule: if the ladder is active (`ladder.level > 0 AND not ladder.resolved`) AND (`state.today_checked_in` OR `state.ladder.acknowledged`), return `RESOLVE`.
   - Note on `ladder_done_today`: this flag is enforced in the START_LADDER rules (priorities 7 and 8) to prevent re-starting the ladder after a resolution on the same SGT day. Priorities 1 and 2 have no dependency on it, but its presence in `SystemState` and its interaction with the full priority table should be kept in mind when wiring the function together in later tasks.
   - _Requirements: 5.1, 5.2, 5.3, 6.1_
 
-- [ ] 5. Write property test: Paused Means No Alerts (Property 5)
+- [x] 5. Write property test: Paused Means No Alerts (Property 5)
   - Add `test_paused_never_starts_or_escalates` to `tests/test_watcher_escalation.py`.
   - Use `@given` with fully arbitrary `SystemState` values, force `paused=True`.
   - Assert the returned action is not `START_LADDER` and not `ESCALATE`.
@@ -51,13 +51,13 @@ Twelve tasks build the watcher-escalation module bottom-up: data types first, th
   - **Validates: Requirements 6.1**
   - _Requirements: 6.1_
 
-- [ ] 6. Implement `evaluate` — escalation rules (priorities 3–5)
+- [x] 6. Implement `evaluate` — escalation rules (priorities 3–5)
   - Add priority-3 rule: ladder level 1, `not ladder.acknowledged`, elapsed ≥ 30 min since `ladder.entered_at` → `ESCALATE`.
   - Add priority-4 rule: ladder level 2, `not ladder.acknowledged`, elapsed ≥ 30 min since `ladder.entered_at` → `ESCALATE`.
   - Add priority-5 rule: ladder level 3, `not ladder.acknowledged` → `NOTHING` (exhausted).
   - _Requirements: 4.1, 4.2, 4.3, 4.4_
 
-- [ ] 7. Write property test: Ladder Integrity (Property 3)
+- [x] 7. Write property test: Ladder Integrity (Property 3)
   - Add `test_ladder_never_skips_level` to `tests/test_watcher_escalation.py`:
     - Use `@given` with states where `ladder.level=0` and `paused=False`; apply `evaluate` once; assert action ≠ `ESCALATE`.
   - Add `test_ladder_stops_on_resolve`:
@@ -68,14 +68,14 @@ Twelve tasks build the watcher-escalation module bottom-up: data types first, th
   - **Validates: Requirements 4.3, 4.5, 5.1, 5.2, 5.3**
   - _Requirements: 4.3, 5.1, 5.2, 5.3_
 
-- [ ] 8. Implement `evaluate` — offline and start-ladder rules (priorities 6–9)
+- [x] 8. Implement `evaluate` — offline and start-ladder rules (priorities 6–9)
   - Add priority-6 rule: `last_heartbeat` is None or stale (> 30 min) AND `NOT state.offline_notified` AND ladder not active → `RADIO_OFFLINE`.
   - Add priority-7 rule: radio offline AND `now > window.end` AND NOT `state.today_checked_in` AND NOT `state.ladder_done_today` AND NOT `state.paused` AND ladder not started (`ladder.level == 0`) → `START_LADDER`.
   - Add priority-8 rule: `now > window.end` AND NOT `state.today_checked_in` AND radio online AND ladder not started AND NOT `state.ladder_done_today` → `START_LADDER`.
   - Add priority-9 default: return `NOTHING`.
   - _Requirements: 2.1, 2.2, 3.1, 3.4_
 
-- [ ] 9. Write property test: Offline Is Not Missing (Property 2)
+- [x] 9. Write property test: Offline Is Not Missing (Property 2)
   - Add `test_offline_never_starts_ladder` to `tests/test_watcher_escalation.py`.
   - Use `@given` with arbitrary states; force `last_heartbeat` to None or `now - timedelta(minutes=31)`; constrain `now` to be at or before `window.end`.
   - Assert the returned action is not `START_LADDER` and not `ESCALATE`.
@@ -83,7 +83,7 @@ Twelve tasks build the watcher-escalation module bottom-up: data types first, th
   - **Validates: Requirements 2.2, 2.4**
   - _Requirements: 2.2_
 
-- [ ] 10. Write property test: Never Forgotten (Property 1)
+- [x] 10. Write property test: Never Forgotten (Property 1)
   - Add `test_never_forgotten` to `tests/test_watcher_escalation.py`.
   - Use `@given` with states where `paused=False`, radio is online (fresh heartbeat), `today_checked_in=False`, `ladder_done_today=False`, ladder at level 0, and a window whose end is in the past.
   - Simulate time advancing in **5-minute steps** from `window.end`, applying `evaluate` and updating `LadderState` after each step.
@@ -93,7 +93,7 @@ Twelve tasks build the watcher-escalation module bottom-up: data types first, th
   - **Validates: Requirements 7.1, 7.2**
   - _Requirements: 7.1_
 
-- [ ] 11. Add example-based edge-case tests
+- [x] 11. Add example-based edge-case tests
   - Add a test file section `# Example tests` in `tests/test_watcher_escalation.py`.
   - Test: empty check-in list → window uses `family_default_time`.
   - Test: `family_default_time` before 05:30 SGT → window start clamps to 05:00 SGT.
@@ -107,7 +107,7 @@ Twelve tasks build the watcher-escalation module bottom-up: data types first, th
   - Test: `learn_window` with multiple check-ins on the same SGT day uses only the earliest (first) one when computing the median.
   - _Requirements: 1.1, 1.2, 1.4, 2.3, 4.4_
 
-- [ ] 12. Verify all tests pass
+- [x] 12. Verify all tests pass
   - Run `pytest tests/test_watcher_escalation.py -v` and confirm all tests pass with no errors or warnings.
   - Confirm Hypothesis reports no counterexamples for all five property tests.
 

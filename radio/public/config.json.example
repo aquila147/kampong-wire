@@ -1,0 +1,6 @@
+{
+  "backendUrl": "https://your-backend.example.com",
+  "authToken": "your-auth-token",
+  "deviceId": "device-001",
+  "language": "cantonese"
+}

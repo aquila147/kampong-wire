@@ -1,0 +1,222 @@
+{
+  "pbtResults": {
+    "3. Write property test: Window Bounds (Property 4)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796363065029
+    },
+    "5. Write property test: Paused Means No Alerts (Property 5)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796363171570
+    },
+    "10. Write property test: Never Forgotten (Property 1)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796364214687
+    }
+  },
+  "executionHistory": {
+    "1. Scaffold the core package and data types": [
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362655800
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362669863
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362803738
+      }
+    ],
+    "2. Implement `learn_window`": [
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362656796
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362807635
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362953371
+      }
+    ],
+    "3. Write property test: Window Bounds (Property 4)": [
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362657035
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362960917
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796363237939
+      }
+    ],
+    "4. Implement `evaluate` — pause and resolve rules (priority 1 and 2)": [
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362657140
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362811735
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362957446
+      }
+    ],
+    "5. Write property test: Paused Means No Alerts (Property 5)": [
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362657279
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362966281
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796363244227
+      }
+    ],
+    "6. Implement `evaluate` — escalation rules (priorities 3–5)": [
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362657476
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362971201
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796363248560
+      }
+    ],
+    "7. Write property test: Ladder Integrity (Property 3)": [
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362657605
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796363252690
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796363727412
+      }
+    ],
+    "8. Implement `evaluate` — offline and start-ladder rules (priorities 6–9)": [
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362657730
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796363257157
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796363733282
+      }
+    ],
+    "9. Write property test: Offline Is Not Missing (Property 2)": [
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362657878
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796363739238
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796364746024
+      }
+    ],
+    "10. Write property test: Never Forgotten (Property 1)": [
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362658010
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796363745825
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796364525423
+      }
+    ],
+    "11. Add example-based edge-case tests": [
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362658154
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796363752344
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796364533395
+      }
+    ],
+    "12. Verify all tests pass": [
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796362658275
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796364756522
+      },
+      {
+        "executionId": "b270d8c9-c479-4f18-a6e8-aaff8eaa3057",
+        "chatSessionId": "sess_d24b76f2-ea88-4193-98c4-95dfaf5a4971",
+        "timestamp": 1796364820460
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Kampong Wire radio icon">
+  <!-- Theme-colour rounded-square background -->
+  <rect width="512" height="512" rx="96" ry="96" fill="#1a73e8"/>
+  <!-- Speaker source dot -->
+  <circle cx="176" cy="256" r="34" fill="#ffffff"/>
+  <!-- Concentric radio-wave arcs radiating to the right -->
+  <g fill="none" stroke="#ffffff" stroke-linecap="round">
+    <path d="M 232 196 A 88 88 0 0 1 232 316" stroke-width="22"/>
+    <path d="M 276 156 A 148 148 0 0 1 276 356" stroke-width="22"/>
+    <path d="M 320 116 A 208 208 0 0 1 320 396" stroke-width="22"/>
+  </g>
+</svg>
