@@ -39,6 +39,7 @@ construct the app and inject their own settings/DB via dependency overrides.
 
 from __future__ import annotations
 
+import asyncio
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -117,7 +118,10 @@ async def lifespan(app: FastAPI):
             from . import telegram_bot
 
             application = telegram_bot.build_application(conn, settings)
-            telegram_bot.install_watcher_send_hook(conn, settings, application.bot)
+            # Capture the running event loop so sends fired from FastAPI worker
+            # threads or the scheduler tick are marshalled back onto it.
+            loop = asyncio.get_running_loop()
+            telegram_bot.install_watcher_send_hook(conn, settings, application.bot, loop)
             telegram_bot.register_commands_and_callbacks(application, conn, settings)
             await application.initialize()
             await application.start()

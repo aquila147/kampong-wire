@@ -1135,26 +1135,62 @@ def handle_rebuild(
 ) -> BotReply:
     """Handle ``/rebuild``: rebuild today's programme via the Producer.
 
-    Family-only. Calls ``hub.producer.build()`` lazily so this module imports
-    and the command exists now, before the Producer lands (task 10.1). When the
-    Producer is not yet importable (or its ``build`` raises) the family is told
-    plainly that nothing was rebuilt rather than seeing an error; once the
-    Producer exists the same call rebuilds the day's programme and confirms.
+    Family-only. Calls ``hub.producer.build(conn, settings, now=now)`` to
+    rebuild today's programme and confirms on success. The import is lazy so
+    this module never hard-depends on the Producer. If ``build`` raises (for
+    example a synthesis or media failure), the family still gets a calm reply
+    saying nothing was rebuilt, and the exception type plus a short, non-
+    personal reason are logged so the failure is visible in the hub window.
     """
     if not _is_family(conn, chat_id):
         return BotReply()
 
     lang = _lang(settings)
     try:
-        from . import producer  # built in task 10.1; imported lazily on purpose
+        from . import producer  # imported lazily so this module never hard-depends on it
 
-        producer.build()
-    except Exception:  # noqa: BLE001 - Producer may not exist yet or may fail
-        _log.info("rebuild_unavailable", extra={"fields": {"status": "skipped"}})
+        programme_id = producer.build(conn, settings, now=now)
+    except Exception as exc:  # noqa: BLE001 - build may fail (AWS, ffmpeg, network, ...)
+        # Keep the friendly reply, but make the failure visible in the hub window:
+        # log the exception type and a short, non-personal reason only.
+        _log.warning(
+            "rebuild_failed",
+            extra={"fields": {
+                "status": "failed",
+                "error": type(exc).__name__,
+                "reason": str(exc)[:120],
+            }},
+        )
         return BotReply(text=_REBUILD_PENDING[lang])
 
-    _log.info("rebuild_done", extra={"fields": {"status": "ok"}})
+    _log.info("rebuild_done", extra={"fields": {"status": "ok", "programme": programme_id}})
     return BotReply(text=_REBUILD_OK[lang])
+
+_TEST_SENT: Dict[str, str] = {
+    "english": "Sent a test check-in notice to the family chat.",
+    "cantonese": "已經向家庭群組發了一個測試報平安提示。",
+    "mandarin": "已向家庭群组发送了一个测试报平安提示。",
+}
+
+
+def handle_test(
+    conn: sqlite3.Connection, settings: Settings, chat_id: str
+) -> BotReply:
+    """Handle ``/test``: fire a check-in notice through the real send hook.
+
+    Family-only. This routes through ``watcher.notify_family(conn, "checkin")``
+    - the exact same injectable send hook the hub's check-in and offline notices
+    use - so it exercises the thread-to-loop delivery path live. The reply to
+    the sender is just a confirmation; the notice itself goes to every consented
+    family member through the hook.
+    """
+    if not _is_family(conn, chat_id):
+        return BotReply()
+
+    from . import watcher
+
+    watcher.notify_family(conn, KIND_CHECKIN)
+    return BotReply(text=_TEST_SENT[_lang(settings)])
 
 
 # ---------------------------------------------------------------------------
@@ -1162,19 +1198,32 @@ def handle_rebuild(
 # ---------------------------------------------------------------------------
 
 
-def _make_ptb_senders(bot):
-    """Return ``(text_sender, voice_sender)`` bound to a PTB ``bot``.
+def _make_ptb_senders(bot, loop=None):
+    """Return ``(text_sender, voice_sender)`` bound to a PTB ``bot`` and its loop.
 
     The pure helpers above are synchronous and take a ``Sender``; PTB sends are
-    coroutines. These adapters bridge the two by scheduling the coroutine on the
-    running event loop (the bot, the scheduler, and FastAPI all share one loop,
-    per design.md "Overview"), so a synchronous watcher handler can fire a send
-    without blocking. Delivery failures still surface to :func:`_deliver`, which
-    logs them by internal id.
+    coroutines that must run on the application's event loop. These sends are
+    fired from places that are *not* on that loop: a FastAPI worker thread (the
+    radio API check-in/heartbeat path) and the APScheduler tick. Scheduling a
+    coroutine with ``asyncio.get_event_loop().create_task()`` from such a thread
+    silently puts it on a loop that never runs, so the message is never sent.
+
+    We therefore capture the running loop once (at startup) and marshal every
+    send onto it: ``run_coroutine_threadsafe`` from another thread, or a plain
+    ``create_task`` when we are already on the loop. If a send still fails the
+    exception type is logged as ``send_failed`` (no personal data).
     """
     import asyncio
 
     from telegram import InlineKeyboardButton, InlineKeyboardMarkup
+
+    if loop is None:
+        # We are being wired from the async lifespan, so the running loop here
+        # is the application loop the bot will use.
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:  # no running loop (e.g. a unit test); fall back
+            loop = asyncio.get_event_loop()
 
     def _keyboard(buttons: List[tuple[str, str]]):
         if not buttons:
@@ -1184,32 +1233,63 @@ def _make_ptb_senders(bot):
              for (label, data) in buttons]
         )
 
+    def _on_done(fut) -> None:
+        # Raises here only if the send coroutine itself failed; log the type.
+        try:
+            fut.result()
+        except Exception as exc:  # noqa: BLE001
+            _log.warning(
+                "send_failed",
+                extra={"fields": {"channel": "telegram", "error": type(exc).__name__}},
+            )
+
+    def _dispatch(coro) -> None:
+        """Run ``coro`` on the captured loop from any thread, never raising."""
+        try:
+            running = None
+            try:
+                running = asyncio.get_running_loop()
+            except RuntimeError:
+                running = None
+            if running is loop:
+                # Already on the application loop (e.g. a command handler).
+                loop.create_task(coro).add_done_callback(_on_done)
+            else:
+                # Called from a worker/scheduler thread: marshal onto the loop.
+                fut = asyncio.run_coroutine_threadsafe(coro, loop)
+                fut.add_done_callback(_on_done)
+        except Exception as exc:  # noqa: BLE001 - scheduling must never raise out
+            coro.close()
+            _log.warning(
+                "send_failed",
+                extra={"fields": {"channel": "telegram", "error": type(exc).__name__}},
+            )
+
     def text_sender(chat_id: str, text: str, buttons: List[tuple[str, str]]) -> None:
-        asyncio.get_event_loop().create_task(
-            bot.send_message(chat_id=chat_id, text=text, reply_markup=_keyboard(buttons))
-        )
+        _dispatch(bot.send_message(chat_id=chat_id, text=text, reply_markup=_keyboard(buttons)))
 
     def voice_sender(chat_id: str, ogg_path) -> None:
-        asyncio.get_event_loop().create_task(
-            bot.send_voice(chat_id=chat_id, voice=open(ogg_path, "rb"))
-        )
+        _dispatch(bot.send_voice(chat_id=chat_id, voice=open(ogg_path, "rb")))
 
     return text_sender, voice_sender
 
 
 def install_watcher_send_hook(
-    conn: sqlite3.Connection, settings: Settings, bot
+    conn: sqlite3.Connection, settings: Settings, bot, loop=None
 ) -> None:
     """Install the real Telegram sender as ``hub.watcher``'s send hook.
 
     Called once from the app lifespan (task 12.3) after the PTB ``Application``
-    is built. From then on every carried-out ``Action`` (and every
-    ``watcher.notify_family`` call from the radio API) sends real, safety-worded
-    Telegram messages to the right chats, while never raising into the tick.
+    is built. ``loop`` is the application's running event loop (captured in the
+    lifespan); every send is marshalled onto it so notices fired from a FastAPI
+    worker thread or the scheduler tick actually reach Telegram. From then on
+    every carried-out ``Action`` (and every ``watcher.notify_family`` call from
+    the radio API) sends real, safety-worded messages to the right chats, while
+    never raising into the tick.
     """
     from . import watcher
 
-    text_sender, _voice_sender = _make_ptb_senders(bot)
+    text_sender, _voice_sender = _make_ptb_senders(bot, loop)
     watcher.set_send_hook(make_send_hook(conn, settings, text_sender))
 
 
@@ -1253,6 +1333,9 @@ def register_commands_and_callbacks(
         )
         await _reply(update, reply)
 
+    async def _on_test(update, _ctx) -> None:
+        await _reply(update, handle_test(conn, settings, str(update.effective_chat.id)))
+
     async def _on_ack(update, _ctx) -> None:
         query = update.callback_query
         await query.answer()
@@ -1269,6 +1352,7 @@ def register_commands_and_callbacks(
     application.add_handler(CommandHandler("resume", _on_resume))
     application.add_handler(CommandHandler("status", _on_status))
     application.add_handler(CommandHandler("rebuild", _on_rebuild))
+    application.add_handler(CommandHandler("test", _on_test))
     application.add_handler(
         CallbackQueryHandler(_on_ack, pattern=r"^ack:checking$")
     )

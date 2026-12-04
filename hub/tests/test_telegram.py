@@ -568,3 +568,92 @@ def test_property_25_consent_gate(code, decision):
             assert consent_reply.stored is None
             assert rows == []
             assert store.get(chat_id) is None
+
+
+# ---- /rebuild: calls producer.build with the real signature ----
+
+
+def test_rebuild_calls_producer_build_and_confirms(conn, settings, monkeypatch):
+    """/rebuild calls producer.build(conn, settings, now=...) and confirms on an id."""
+    _seed_contact(conn, "fam-1", tb.ROLE_FAMILY, "chat-1")
+
+    calls = {}
+
+    def _fake_build(got_conn, got_settings, segments=None, now=None):
+        calls["args"] = (got_conn, got_settings, segments, now)
+        return "2026-01-18"
+
+    import hub.producer as producer
+    monkeypatch.setattr(producer, "build", _fake_build)
+
+    reply = tb.handle_rebuild(conn, settings, "chat-1", now=NOW)
+
+    # Build was called with the real signature: conn, settings, now=NOW.
+    assert "args" in calls, "producer.build was not called"
+    got_conn, got_settings, _segments, got_now = calls["args"]
+    assert got_conn is conn
+    assert got_settings is settings
+    assert got_now == NOW
+
+    # Success reply (not the "not ready" pending line).
+    assert reply.text == tb._REBUILD_OK["english"]
+    assert reply.text != tb._REBUILD_PENDING["english"]
+
+
+def test_rebuild_failure_keeps_friendly_reply(conn, settings, monkeypatch):
+    """When build raises, the family still gets the calm pending reply."""
+    _seed_contact(conn, "fam-1", tb.ROLE_FAMILY, "chat-1")
+
+    def _boom(got_conn, got_settings, segments=None, now=None):
+        raise RuntimeError("synthesis failed")
+
+    import hub.producer as producer
+    monkeypatch.setattr(producer, "build", _boom)
+
+    reply = tb.handle_rebuild(conn, settings, "chat-1", now=NOW)
+
+    assert reply.text == tb._REBUILD_PENDING["english"]
+
+
+# ---- send hook: thread-to-loop delivery ----
+
+
+def test_ptb_sender_from_worker_thread_runs_on_the_loop():
+    """A send fired from a non-loop thread is marshalled onto the app loop.
+
+    Reproduces the bug: the watcher/radio send hooks run on a FastAPI worker
+    thread or the scheduler tick, not on the bot's event loop. The fix captures
+    the loop at startup and uses run_coroutine_threadsafe, so the fake bot's
+    send_message coroutine actually runs.
+    """
+    import asyncio
+    import threading
+
+    recorded = {}
+    done = threading.Event()
+
+    class FakeBot:
+        async def send_message(self, chat_id, text, reply_markup=None):
+            recorded["chat_id"] = chat_id
+            recorded["text"] = text
+            recorded["loop"] = asyncio.get_running_loop()
+            done.set()
+
+    # Start a dedicated event loop in its own thread (the "app loop").
+    loop = asyncio.new_event_loop()
+    loop_thread = threading.Thread(target=loop.run_forever, daemon=True)
+    loop_thread.start()
+    try:
+        text_sender, _voice = tb._make_ptb_senders(FakeBot(), loop)
+        # Called from this (main) thread, which is NOT the loop thread.
+        text_sender("chat-9", "hello", [])
+        assert done.wait(timeout=2.0), "send coroutine never ran on the loop"
+    finally:
+        loop.call_soon_threadsafe(loop.stop)
+        loop_thread.join(timeout=2.0)
+        loop.close()
+
+    assert recorded["chat_id"] == "chat-9"
+    assert recorded["text"] == "hello"
+    # It ran on the captured app loop, not some other loop.
+    assert recorded["loop"] is loop
