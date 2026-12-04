@@ -1,0 +1,22 @@
+# Hub secrets and personal data (never commit)
+hub/.env
+hub/data/
+hub/media/
+*.db
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.venv/
+venv/
+
+# Any other environment files
+.env
+.env.*
+!.env.example
+
+# OS and editor
+.DS_Store
+Thumbs.db

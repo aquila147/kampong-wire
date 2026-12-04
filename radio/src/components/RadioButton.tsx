@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+﻿import { useEffect, useRef } from 'react';
 import { useButtonState } from '../hooks/useButtonState';
 
 interface RadioButtonProps {
@@ -6,8 +6,8 @@ interface RadioButtonProps {
   onTap: () => void;
   /** Called once when a hold crosses into recording mode. */
   onHoldStart: () => void;
-  /** Called when the user releases after a hold, with the recorded duration in ms. */
-  onHoldEnd: (duration: number) => void;
+  /** Called when the user releases after a hold, with the recorded audio and duration in ms. */
+  onHoldEnd: (audio: Blob, duration: number) => void;
 }
 
 /**
@@ -19,7 +19,7 @@ interface RadioButtonProps {
  * `onTap`/`onHoldStart`/`onHoldEnd` props onto that contract:
  *  - `onTap` maps directly to `onCheckIn` (check-in + replay at the App level).
  *  - `onReplay` is a no-op here; replay is handled by whatever `onTap` wires up.
- *  - `onTalkBack` forwards the recording duration to `onHoldEnd`.
+ *  - `onTalkBack` forwards the recorded audio and duration to `onHoldEnd`.
  *  - `onHoldStart` fires via an effect when the machine enters `recording`,
  *    since the hook owns the hold timer and recording start internally.
  */
@@ -28,8 +28,8 @@ function RadioButton({ onTap, onHoldStart, onHoldEnd }: RadioButtonProps) {
     useButtonState(
       onTap,
       async () => {},
-      async (_audio: Blob, duration: number) => {
-        onHoldEnd(duration);
+      async (audio: Blob, duration: number) => {
+        onHoldEnd(audio, duration);
       },
     );
 

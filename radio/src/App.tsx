@@ -14,7 +14,7 @@ import { ConsentScreen } from './components/ConsentScreen';
 import { RadioButton } from './components/RadioButton';
 import { VisualFeedback } from './components/VisualFeedback';
 
-import type { AppConfig, Programme, ConsentState, CheckIn } from './types';
+import type { AppConfig, Programme, ConsentState, CheckIn, TalkBack } from './types';
 
 type FeedbackState = 'idle' | 'playing' | 'recording' | 'complete';
 
@@ -137,10 +137,36 @@ function App() {
     setFeedbackState('recording');
   }, []);
 
-  const handleHoldEnd = useCallback((_duration: number) => {
-    // Talk-back transmission is handled inside the button hook; reflect UI only.
-    setFeedbackState('idle');
-  }, []);
+  // Hold release: send the recorded talk-back (queue it if offline), then idle.
+  const handleHoldEnd = useCallback(
+    async (audio: Blob, duration: number) => {
+      if (!config) {
+        setFeedbackState('idle');
+        return;
+      }
+
+      const talkBack: TalkBack = {
+        audioBlob: audio,
+        timestamp: getCurrentUtcTimestamp(),
+        deviceId: config.deviceId,
+        duration,
+      };
+
+      if (backend) {
+        try {
+          await backend.sendTalkBack(talkBack);
+        } catch (err) {
+          console.error('Talk-back failed; queued for later:', err);
+          enqueue({ type: 'talkback', data: talkBack });
+        }
+      } else {
+        enqueue({ type: 'talkback', data: talkBack });
+      }
+
+      setFeedbackState('idle');
+    },
+    [backend, config, enqueue],
+  );
 
   if (loading || !config) {
     // Blank full-screen placeholder — nothing to read while starting up.
