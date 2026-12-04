@@ -26,7 +26,7 @@ httpx
 feedparser
 
 # MCP servers (official Python SDK, provides FastMCP)
-mcp
+mcp>=1.9,<2
 
 # Data models / validation
 pydantic
