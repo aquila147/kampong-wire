@@ -9,7 +9,7 @@ The watcher-escalation module provides two pure Python functions — `learn_wind
 ## Glossary
 
 - **Check_In_Window**: A pair of UTC datetimes representing the earliest and latest expected check-in time for a given day, always corresponding to 05:00–12:00 SGT bounds.
-- **Ladder_State**: The current level of the escalation ladder (0 = not started, 1 = family alerted, 2 = neighbour alerted, 3 = care contact alerted) and the UTC time at which that level was entered.
+- **Ladder_State**: The current level of the escalation ladder (0 = not started, 1 = family alerted, 2 = neighbour alerted, 3 = care contact alerted), the UTC time at which the current level was entered, and a `resolved` boolean that is set True once RESOLVE has been returned. The ladder is considered **active** when `level > 0` AND `resolved` is False.
 - **Heartbeat**: A signal the radio device sends every 5 minutes to indicate it is online.
 - **Acknowledgement**: A confirmation from a family member, neighbour, or care contact that they will check on Ah Ma.
 - **Pause_Flag**: A boolean set by the family indicating that check-in monitoring is suspended (e.g. during a holiday or hospital stay).
@@ -18,6 +18,9 @@ The watcher-escalation module provides two pure Python functions — `learn_wind
 - **SGT**: Singapore Time, UTC+8. All window bounds and display values use SGT; all stored timestamps use UTC.
 - **Family_Default_Time**: The SGT time-of-day that the family configured as Ah Ma's expected check-in time before enough history exists.
 - **Action**: One of the values `nothing`, `radio_offline_to_family`, `start_ladder`, `escalate`, or `resolve` returned by the Evaluator.
+- **ladder_done_today**: A boolean in the system state, set to True once the Evaluator returns `resolve` for the current SGT day. It resets at the start of the next SGT day.
+- **offline_notified**: A boolean in the system state, set to True after the Evaluator returns `radio_offline_to_family` for the current offline episode. It resets to False when a heartbeat is received.
+- **First_Daily_Checkin**: The earliest check-in timestamp recorded for a given SGT calendar day. This is the unit of data used by the Window_Learner when computing a learned window centre.
 
 ## Requirements
 
@@ -27,11 +30,11 @@ The watcher-escalation module provides two pure Python functions — `learn_wind
 
 #### Acceptance Criteria
 
-1. WHEN `learn_window` is called with fewer than 3 days of check-ins, THE Window_Learner SHALL return a window centred on `family_default_time` with a half-width of 90 minutes.
-2. WHEN `learn_window` is called with 7 or more check-in records, THE Window_Learner SHALL return a window centred on the median time-of-day of the most recent 7 check-ins, with a half-width of 90 minutes.
-3. WHEN `learn_window` is called with between 3 and 6 check-in records (inclusive), THE Window_Learner SHALL return a window centred on `family_default_time` with a half-width of 90 minutes.
+1. WHEN `learn_window` is called with the first check-in of each SGT day for fewer than 3 distinct SGT days, THE Window_Learner SHALL return a window centred on `family_default_time` with a half-width of 90 minutes.
+2. WHEN `learn_window` is called with the first check-in of each SGT day for 3 or more distinct SGT days, THE Window_Learner SHALL return a window centred on the median time-of-day of the First_Daily_Checkin records from the most recent days, using up to 7 days, with a half-width of 90 minutes.
+3. THE Window_Learner SHALL accept check-in timestamps stored in UTC and interpret window bounds in SGT (UTC+8).
 4. THE Window_Learner SHALL return a window whose start is no earlier than 05:00 SGT and whose end is no later than 12:00 SGT, regardless of the computed centre time.
-5. THE Window_Learner SHALL accept check-in timestamps stored in UTC and interpret window bounds in SGT (UTC+8).
+5. THE Window_Learner SHALL accept a `day` parameter of type `datetime.date` representing the SGT calendar date for which the window is being computed, and SHALL use that date when converting UTC timestamps to SGT for grouping check-ins by day.
 
 ### Requirement 2: Detect a radio that is offline
 
@@ -39,9 +42,11 @@ The watcher-escalation module provides two pure Python functions — `learn_wind
 
 #### Acceptance Criteria
 
-1. WHEN the most recent heartbeat is more than 30 minutes before `now` and no active ladder is in progress, THE Evaluator SHALL return `radio_offline_to_family`.
-2. WHEN the radio has been offline for more than 30 minutes, THE Evaluator SHALL NOT return `start_ladder` or `escalate` based on the missing heartbeat alone.
-3. WHEN the radio comes back online and no check-in has been missed within her window, THE Evaluator SHALL return `nothing`.
+1. WHEN the most recent heartbeat is more than 30 minutes before `now` AND `offline_notified` is False AND no active ladder is in progress, THE Evaluator SHALL return `radio_offline_to_family` and the caller SHALL set `offline_notified` to True.
+2. WHEN the most recent heartbeat is more than 30 minutes before `now` AND `offline_notified` is True, THE Evaluator SHALL return `nothing` for the offline condition, so that the family is not notified more than once per offline episode.
+3. WHEN a heartbeat is received, THE Evaluator SHALL treat `offline_notified` as reset to False for subsequent evaluations.
+4. WHEN the radio has been offline for more than 30 minutes AND `now` is before the end of the check-in window plus 30 minutes, THE Evaluator SHALL NOT return `start_ladder` or `escalate` based on the missing heartbeat alone.
+5. WHEN the radio comes back online and no check-in has been missed within her window, THE Evaluator SHALL return `nothing`.
 
 ### Requirement 3: Start the escalation ladder on a missed check-in
 
@@ -49,8 +54,10 @@ The watcher-escalation module provides two pure Python functions — `learn_wind
 
 #### Acceptance Criteria
 
-1. WHEN `now` is after the end of the check-in window AND no check-in has occurred for that day AND the radio is online AND the Pause_Flag is false AND the ladder has not yet started, THE Evaluator SHALL return `start_ladder`.
+1. WHEN `now` is after the end of the check-in window AND no check-in has occurred for that SGT day AND the radio is online AND the Pause_Flag is false AND the ladder has not yet started AND `ladder_done_today` is False, THE Evaluator SHALL return `start_ladder`.
 2. WHEN `start_ladder` is returned, the implied alert text SHALL address the family at Ladder_State level 1.
+3. WHEN `resolve` has been returned for the current SGT day, THE Evaluator SHALL NOT return `start_ladder` again on the same SGT day, regardless of subsequent system state.
+4. WHEN `now` is more than 30 minutes after the end of the check-in window AND the radio is offline AND no check-in has occurred for that SGT day AND `ladder_done_today` is False AND the Pause_Flag is false AND the ladder has not yet started, THE Evaluator SHALL return `start_ladder`.
 
 ### Requirement 4: Escalate the ladder when no acknowledgement is received
 
@@ -62,6 +69,7 @@ The watcher-escalation module provides two pure Python functions — `learn_wind
 2. WHEN the ladder is at level 2 AND no acknowledgement has been received AND 30 minutes have elapsed since level 2 was entered, THE Evaluator SHALL return `escalate` to level 3 (care contact).
 3. THE Evaluator SHALL NOT return `escalate` from level 1 directly to level 3, skipping level 2.
 4. WHEN the ladder is at level 3 AND no acknowledgement has been received, THE Evaluator SHALL return `nothing` (the ladder is fully exhausted).
+5. FOR ANY state where the ladder is at level L, THE Evaluator SHALL NOT return `escalate` to any level beyond L + 1 in a single call.
 
 ### Requirement 5: Resolve all alerts on acknowledgement or check-in
 
@@ -69,8 +77,8 @@ The watcher-escalation module provides two pure Python functions — `learn_wind
 
 #### Acceptance Criteria
 
-1. WHEN an acknowledgement is recorded from any ladder contact AND the ladder is active, THE Evaluator SHALL return `resolve`.
-2. WHEN Ah Ma performs a check-in AND the ladder is active, THE Evaluator SHALL return `resolve`.
+1. WHEN an acknowledgement is recorded from any ladder contact AND the ladder is active (`level > 0` AND `resolved` is False), THE Evaluator SHALL return `resolve`.
+2. WHEN Ah Ma performs a check-in AND the ladder is active (`level > 0` AND `resolved` is False), THE Evaluator SHALL return `resolve`.
 3. WHEN `resolve` is returned, THE Evaluator SHALL do so regardless of which ladder level is currently active.
 
 ### Requirement 6: Respect the pause flag
@@ -88,4 +96,5 @@ The watcher-escalation module provides two pure Python functions — `learn_wind
 
 #### Acceptance Criteria
 
-1. FOR ALL valid states where the radio is online and the Pause_Flag is false, THE Evaluator SHALL guarantee that by the end of the check-in window plus 60 minutes, either a check-in has occurred or an alert has reached Ladder_State level 3 (care contact).
+1. FOR ALL valid states where the Pause_Flag is false and no check-in has occurred for that SGT day, THE Evaluator SHALL guarantee that by the end of the check-in window plus 70 minutes, either a check-in has occurred or an alert has reached Ladder_State level 3 (care contact). This guarantee applies whether the radio is online or offline.
+2. WHEN the Evaluator is called on a 5-minute cadence, THE Evaluator SHALL produce actions whose cumulative effect satisfies the Never Forgotten guarantee within the 70-minute bound.
