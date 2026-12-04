@@ -169,7 +169,7 @@ These five properties correspond directly to the safety rules in `safety.md`. Ea
 
 **Validates: Requirements 2.2, 2.4**
 
-**Informal statement**: A missing heartbeat alone, before `window.end + 30 minutes`, never causes `evaluate()` to return `START_LADDER` or `ESCALATE`.
+**Informal statement**: A missing heartbeat alone, before `window.end`, never causes `evaluate()` to return `START_LADDER` or `ESCALATE`.
 
 **Formal invariant**: For any `SystemState` where `last_heartbeat` is None or stale (older than 30 minutes), and `now ≤ window.end`, `evaluate(state, now)` must not return `START_LADDER` or `ESCALATE`.
 
